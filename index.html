@@ -21,7 +21,7 @@
             user-select: none;
         }
 
-        /* Wall of Eyes Background Container */
+        /* Wall of Eyes Background Container - Tightly packed! */
         .eyes-grid {
             position: absolute;
             top: 0;
@@ -30,17 +30,18 @@
             height: 100vh;
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-evenly;
-            align-content: space-evenly;
+            justify-content: center;
+            align-content: center;
             z-index: 1;
-            opacity: 0.85;
+            opacity: 0.9;
             pointer-events: none;
+            gap: 6px;
         }
 
-        /* Individual Creepy Eye Styling */
+        /* Individual Creepy Eye - Shrunk to fit 100+ on screen */
         .scary-eye {
-            width: 90px;
-            height: 55px;
+            width: 70px;
+            height: 40px;
             background: radial-gradient(circle, #ffffff 0%, #b0b0b0 50%, #444444 85%, #111111 100%);
             border-radius: 50% / 50%;
             position: relative;
@@ -50,10 +51,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 15px;
         }
 
-        /* Realistic Vein Overlay effect using CSS gradient */
+        /* Realistic Vein Overlay effect */
         .scary-eye::before {
             content: '';
             position: absolute;
@@ -66,8 +66,8 @@
 
         /* Pitch Black Void Pupil */
         .pupil {
-            width: 26px;
-            height: 26px;
+            width: 18px;
+            height: 18px;
             background: radial-gradient(circle, #000000 60%, #1a0000 100%);
             border-radius: 50%;
             position: absolute;
@@ -81,12 +81,12 @@
             position: relative;
             z-index: 10;
             text-align: center;
-            background: rgba(5, 5, 5, 0.92);
+            background: rgba(5, 5, 5, 0.96);
             padding: 35px 30px;
             border-radius: 4px;
             border: 1px solid #333333;
-            box-shadow: 0 0 35px rgba(0, 0, 0, 0.95), inset 0 0 15px rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(5px);
+            box-shadow: 0 0 45px rgba(0, 0, 0, 0.95), inset 0 0 15px rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
         }
 
         h1 {
@@ -179,7 +179,7 @@
 </head>
 <body>
 
-    <!-- Grid of Tracking Eyes -->
+    <!-- Grid of 120 Tracking Eyes -->
     <div class="eyes-grid" id="eyesGrid"></div>
 
     <!-- Main Secret Input UI -->
@@ -196,16 +196,16 @@
     <div id="hacker-screen">
         <div id="terminal-text"></div>
         <div id="scam-msg">
-            ⚠️ YOU GOT SCAMMED BRO HAHAHAHA ⚠️
+            ALL PRIVATE DATA GOT SUCCESSFULLY LEAKED
             <br><br>
-            <span style="font-size:20px; color:#ffffff; font-family:'Special Elite', monospace;">Redirecting to YouTube...</span>
+            <span style="font-size:20px; color:#ffffff; font-family:'Special Elite', monospace;">Redirecting to the abyss...</span>
         </div>
     </div>
 
     <script>
-        // Generate Wall of Eyes automatically
+        // Generate a horrifying swarm of 120 eyes 
         const eyesGrid = document.getElementById('eyesGrid');
-        const eyeCount = 24; // Generates 24 tracking eyes on screen
+        const eyeCount = 120; 
 
         for (let i = 0; i < eyeCount; i++) {
             const eye = document.createElement('div');
@@ -216,7 +216,7 @@
             eyesGrid.appendChild(eye);
         }
 
-        // Track Mouse across ALL Eyes
+        // Track Mouse across ALL 120 Eyes
         const pupils = document.querySelectorAll('.pupil');
         document.addEventListener('mousemove', (e) => {
             pupils.forEach(pupil => {
@@ -226,7 +226,7 @@
                 const eyeY = rect.top + rect.height / 2;
 
                 const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
-                const distance = Math.min(18, Math.hypot(e.clientX - eyeX, e.clientY - eyeY) / 15);
+                const distance = Math.min(10, Math.hypot(e.clientX - eyeX, e.clientY - eyeY) / 15);
 
                 const x = Math.cos(angle) * distance;
                 const y = Math.sin(angle) * distance;
@@ -241,11 +241,11 @@
             if (code === "6") {
                 startHackerMode();
             } else {
-                alert("ACCESS DENIED. Incorrect birth month. 👁️❌");
+                alert("ACCESS DENIED. The void rejects you. 👁️❌");
             }
         }
 
-        // Terminal Scam Animation
+        // Terminal Scam Animation -> Jumpscare
         function startHackerMode() {
             const screen = document.getElementById('hacker-screen');
             const term = document.getElementById('terminal-text');
@@ -254,7 +254,7 @@
 
             const logs = [
                 "INITIALIZING OVERRIDE PROTOCOL...",
-                "CONNECTING TO HOST SERVER: 192.168.1.104...",
+                "CONNECTING TO HOST SERVER: 196.168.1.124...",
                 "BYPASSING FIREWALL... [OK]",
                 "DECRYPTING VOID DATA...",
                 "ACCESSING SYSTEM FILES...",
@@ -277,8 +277,9 @@
                         term.style.display = 'none';
                         scam.style.display = 'block';
                         setTimeout(() => {
-                            window.location.href = "https://www.youtube.com/@papskipn";
-                        }, 2500);
+                            // The ultimate classic ghost car jumpscare!
+                            window.location.href = "https://www.youtube.com/watch?v=HqGsT6VM8Vg";
+                        }, 3000); // Gives them 3 seconds to read the text before BOOM
                     }, 800);
                 }
             }, 200);
