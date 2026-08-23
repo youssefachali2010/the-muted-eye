@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THE VOID IS WATCHING 👁️</title>
-    <!-- Creepy Distorted Horror Font -->
     <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap" rel="stylesheet">
     <style>
         body {
@@ -21,59 +20,54 @@
             user-select: none;
         }
 
-        /* Wall of Eyes Background Container - Tightly packed! */
+        /* Container for absolute chaos positioning */
         .eyes-grid {
             position: absolute;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-content: center;
             z-index: 1;
-            opacity: 0.9;
-            pointer-events: none;
-            gap: 6px;
+            opacity: 0.85;
+            pointer-events: none; /* Lets you click the UI through the eyes */
         }
 
-        /* Individual Creepy Eye - Shrunk to fit 100+ on screen */
+        /* BIGGER, SCARIER EYES */
         .scary-eye {
-            width: 70px;
-            height: 40px;
+            width: 140px;
+            height: 85px;
             background: radial-gradient(circle, #ffffff 0%, #b0b0b0 50%, #444444 85%, #111111 100%);
             border-radius: 50% / 50%;
-            position: relative;
+            position: absolute; /* Allows random placement */
             overflow: hidden;
-            border: 2px solid #1a1a1a;
-            box-shadow: inset 0 0 10px #000, 0 0 15px rgba(255, 255, 255, 0.1);
+            border: 3px solid #0a0a0a;
+            box-shadow: inset 0 0 15px #000, 0 0 25px rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* Realistic Vein Overlay effect */
+        /* Realistic Vein Overlay */
         .scary-eye::before {
             content: '';
             position: absolute;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle, transparent 40%, rgba(150, 0, 0, 0.25) 80%, rgba(0, 0, 0, 0.8) 100%);
+            background: radial-gradient(circle, transparent 40%, rgba(150, 0, 0, 0.3) 80%, rgba(0, 0, 0, 0.9) 100%);
             z-index: 2;
             pointer-events: none;
         }
 
-        /* Pitch Black Void Pupil */
+        /* Giant Pitch Black Pupil */
         .pupil {
-            width: 18px;
-            height: 18px;
+            width: 40px;
+            height: 40px;
             background: radial-gradient(circle, #000000 60%, #1a0000 100%);
             border-radius: 50%;
             position: absolute;
             z-index: 3;
-            box-shadow: 0 0 5px #000;
-            transition: transform 0.04s ease-out;
+            box-shadow: 0 0 8px #000;
+            transition: transform 0.05s ease-out;
         }
 
         /* Horror UI Box */
@@ -81,32 +75,32 @@
             position: relative;
             z-index: 10;
             text-align: center;
-            background: rgba(5, 5, 5, 0.96);
-            padding: 35px 30px;
+            background: rgba(5, 5, 5, 0.95);
+            padding: 40px 35px;
             border-radius: 4px;
             border: 1px solid #333333;
-            box-shadow: 0 0 45px rgba(0, 0, 0, 0.95), inset 0 0 15px rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(8px);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1), inset 0 0 15px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
         }
 
         h1 {
             font-family: 'Creepster', cursive;
-            font-size: 34px;
-            letter-spacing: 3px;
+            font-size: 38px;
+            letter-spacing: 4px;
             color: #e6e6e6;
             margin: 0 0 15px 0;
-            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
         }
 
         input {
             background: #000000;
             border: 1px solid #444444;
             color: #ffffff;
-            padding: 12px 16px;
+            padding: 14px 18px;
             border-radius: 2px;
             text-align: center;
             font-family: 'Special Elite', monospace;
-            font-size: 16px;
+            font-size: 18px;
             outline: none;
             letter-spacing: 3px;
         }
@@ -119,11 +113,11 @@
             background: #1a1a1a;
             color: #dddddd;
             border: 1px solid #444444;
-            padding: 12px 22px;
+            padding: 14px 24px;
             border-radius: 2px;
             cursor: pointer;
             font-family: 'Creepster', cursive;
-            font-size: 18px;
+            font-size: 20px;
             letter-spacing: 2px;
             margin-left: 8px;
             transition: all 0.2s ease;
@@ -132,11 +126,11 @@
         button:hover {
             background: #ffffff;
             color: #000000;
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
         }
 
         #hint {
-            font-size: 13px;
+            font-size: 14px;
             color: #666666;
             margin-top: 20px;
             letter-spacing: 1px;
@@ -153,7 +147,7 @@
             background-color: #000000;
             color: #00ff00;
             z-index: 99999;
-            padding: 25px;
+            padding: 30px;
             box-sizing: border-box;
             font-family: monospace;
             overflow: hidden;
@@ -161,7 +155,7 @@
 
         #terminal-text {
             white-space: pre-wrap;
-            font-size: 15px;
+            font-size: 16px;
             line-height: 1.5;
         }
 
@@ -169,17 +163,17 @@
             display: none;
             color: #ff0000;
             font-family: 'Creepster', cursive;
-            font-size: 42px;
+            font-size: 45px;
             text-align: center;
             margin-top: 25vh;
             letter-spacing: 2px;
-            text-shadow: 0 0 15px #ff0000;
+            text-shadow: 0 0 20px #ff0000;
         }
     </style>
 </head>
 <body>
 
-    <!-- Grid of 120 Tracking Eyes -->
+    <!-- Container for the chaotic scattered eyes -->
     <div class="eyes-grid" id="eyesGrid"></div>
 
     <!-- Main Secret Input UI -->
@@ -198,25 +192,33 @@
         <div id="scam-msg">
             ALL PRIVATE DATA GOT SUCCESSFULLY LEAKED
             <br><br>
-            <span style="font-size:20px; color:#ffffff; font-family:'Special Elite', monospace;">Redirecting to the abyss...</span>
+            <span style="font-size:22px; color:#ffffff; font-family:'Special Elite', monospace;">Redirecting to the abyss...</span>
         </div>
     </div>
 
     <script>
-        // Generate a horrifying swarm of 120 eyes 
+        // Generate exactly 24 HUGE eyes in random chaotic positions
         const eyesGrid = document.getElementById('eyesGrid');
-        const eyeCount = 120; 
+        const eyeCount = 24; 
 
         for (let i = 0; i < eyeCount; i++) {
             const eye = document.createElement('div');
             eye.className = 'scary-eye';
+            
+            // Randomly position each eye anywhere from 0% to 90% of the screen width/height
+            const randomTop = Math.floor(Math.random() * 85); 
+            const randomLeft = Math.floor(Math.random() * 90);
+            
+            eye.style.top = `${randomTop}vh`;
+            eye.style.left = `${randomLeft}vw`;
+
             const pupil = document.createElement('div');
             pupil.className = 'pupil';
             eye.appendChild(pupil);
             eyesGrid.appendChild(eye);
         }
 
-        // Track Mouse across ALL 120 Eyes
+        // Track Mouse across ALL 24 Scattered Eyes
         const pupils = document.querySelectorAll('.pupil');
         document.addEventListener('mousemove', (e) => {
             pupils.forEach(pupil => {
@@ -226,7 +228,9 @@
                 const eyeY = rect.top + rect.height / 2;
 
                 const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
-                const distance = Math.min(10, Math.hypot(e.clientX - eyeX, e.clientY - eyeY) / 15);
+                
+                // Allow the huge pupils to move further!
+                const distance = Math.min(22, Math.hypot(e.clientX - eyeX, e.clientY - eyeY) / 12);
 
                 const x = Math.cos(angle) * distance;
                 const y = Math.sin(angle) * distance;
@@ -254,7 +258,7 @@
 
             const logs = [
                 "INITIALIZING OVERRIDE PROTOCOL...",
-                "CONNECTING TO HOST SERVER: 196.168.1.124...",
+                "CONNECTING TO HOST SERVER: 186.168.1.104...",
                 "BYPASSING FIREWALL... [OK]",
                 "DECRYPTING VOID DATA...",
                 "ACCESSING SYSTEM FILES...",
@@ -279,7 +283,7 @@
                         setTimeout(() => {
                             // The ultimate classic ghost car jumpscare!
                             window.location.href = "https://www.youtube.com/watch?v=HqGsT6VM8Vg";
-                        }, 3000); // Gives them 3 seconds to read the text before BOOM
+                        }, 3000); 
                     }, 800);
                 }
             }, 200);
