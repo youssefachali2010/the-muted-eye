@@ -191,47 +191,48 @@
         const eyesGrid = document.getElementById('eyesGrid');
         const eyeCount = 24;
         const placedEyes = [];
+        const eyeWidth = 140;
+        const eyeHeight = 85;
+        const padding = 20; // Minimum breathing room between eyes
 
-        // Get box boundary to keep eyes off the login panel
+        // Get login box dimensions
         const box = document.getElementById('secretBox').getBoundingClientRect();
-        const boxMargin = 30;
 
         for (let i = 0; i < eyeCount; i++) {
             let attempts = 0;
             let posX, posY, overlapping;
-            const eyeWidth = 140;
-            const eyeHeight = 85;
 
-            // Try to find a free non-overlapping spot
             do {
                 overlapping = false;
                 posX = Math.floor(Math.random() * (window.innerWidth - eyeWidth - 40)) + 20;
                 posY = Math.floor(Math.random() * (window.innerHeight - eyeHeight - 40)) + 20;
 
-                // Check collision with the center login box
-                const inBox = (
-                    posX < box.right + boxMargin &&
-                    posX + eyeWidth > box.left - boxMargin &&
-                    posY < box.bottom + boxMargin &&
-                    posY + eyeHeight > box.top - boxMargin
-                );
-
-                if (inBox) {
+                // 1. Check collision with center login box (with padding)
+                if (
+                    posX < box.right + padding &&
+                    posX + eyeWidth > box.left - padding &&
+                    posY < box.bottom + padding &&
+                    posY + eyeHeight > box.top - padding
+                ) {
                     overlapping = true;
                 } else {
-                    // Check collision with other eyes
+                    // 2. Check collision with all other already-placed eyes
                     for (let other of placedEyes) {
-                        const distanceX = Math.abs(posX - other.x);
-                        const distanceY = Math.abs(posY - other.y);
-                        if (distanceX < eyeWidth + 15 && distanceY < eyeHeight + 15) {
+                        if (
+                            posX < other.x + eyeWidth + padding &&
+                            posX + eyeWidth + padding > other.x &&
+                            posY < other.y + eyeHeight + padding &&
+                            posY + eyeHeight + padding > other.y
+                        ) {
                             overlapping = true;
                             break;
                         }
                     }
                 }
                 attempts++;
-            } while (overlapping && attempts < 100);
+            } while (overlapping && attempts < 500);
 
+            // Save valid position
             placedEyes.push({ x: posX, y: posY });
 
             const eye = document.createElement('div');
@@ -301,7 +302,7 @@
                 } else {
                     clearInterval(interval);
                     setTimeout(() => {
-                        term.style.display = 'none';
+                        screen.style.display = 'none';
                         scam.style.display = 'block';
                         setTimeout(() => {
                             window.location.href = "https://www.youtube.com/watch?v=HqGsT6VM8Vg";
